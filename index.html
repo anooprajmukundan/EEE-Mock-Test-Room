@@ -1,0 +1,271 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kerala PSC EEE Mock Test</title>
+<meta name="claude:search" content="Mock test app for Kerala PSC electrical and electronics exams. Take 20-question topic tests or a 100-question full test, read explanations with diagrams, and track weak areas on a dashboard with a study coach named Anjali.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{color-scheme:light;--bg:#eef4f2;--card:#fff;--ink:#12302c;--line:#c6d8d3;--acc:#0b6e62;--on:#fff;--ok:#1b7f3b;--no:#b3261e;--gold:#f2b134}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1d1b;--card:#172a27;--ink:#e4f1ee;--line:#31504a;--acc:#4cc3b0;--on:#06201c;--ok:#69d58b;--no:#ff8a80}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1d1b;--card:#172a27;--ink:#e4f1ee;--line:#31504a;--acc:#4cc3b0;--on:#06201c;--ok:#69d58b;--no:#ff8a80}
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:16px}
+h1{font-size:1.6rem;margin:.3em 0}button{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+button.p,button.sel{background:var(--acc);color:var(--on);border-color:var(--acc)}button.w{display:block;width:100%;text-align:left;margin:6px 0}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}
+#coach{display:flex;gap:12px;align-items:center;border-left:5px solid var(--gold)}#coach svg{flex:none;width:68px}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden}.bar i{display:block;height:100%}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.flow span{border:2px solid var(--acc);border-radius:8px;padding:3px 9px}
+.d{width:100%;max-width:360px;fill:none;stroke:var(--acc);stroke-width:2}.d text{fill:var(--ink);stroke:none;font-size:12px}
+.ok{color:var(--ok)}.no{color:var(--no)}.row{display:flex;flex-wrap:wrap;gap:6px}.row b{margin-left:auto}
+.hero{background:linear-gradient(135deg,#0b6e62,#173f6b);color:#fff;border-radius:16px;padding:22px;margin:12px 0}.hero h2{margin:0 0 4px;font-size:1.5rem;overflow-wrap:anywhere}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.g .c{margin:0}.big{display:block;font-size:2rem;font-weight:700;color:var(--acc)}
+input{font:inherit;width:100%;padding:12px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin:8px 0}
+.chart{width:100%;display:block}.chart text{fill:var(--ink);font-size:11px}
+</style></head><body><main>
+<h1>Kerala PSC EEE mock test</h1>
+<div class="row" id="nav"><button onclick="home()">Tests</button><button onclick="dash()">Dashboard</button><button id="v" onclick="voice=!voice;this.textContent='Voice: '+(voice?'on':'off');voice?speak($('msg').textContent):window.speechSynthesis&&speechSynthesis.cancel()">Voice: off</button><button onclick="login()">Change user</button></div>
+<div class="c" id="coach"><svg viewBox="0 0 80 80" role="img" aria-label="Anjali, your study coach"><path d="M14 74C6 30 18 6 40 6s34 24 26 68z" fill="#2b1b17"/><circle cx="40" cy="36" r="19" fill="#c98d68"/><path d="M20 33Q24 13 44 17Q56 20 60 34Q45 31 36 21Q31 30 20 33" fill="#2b1b17"/><circle cx="33" cy="37" r="2"/><circle cx="47" cy="37" r="2"/><circle cx="40" cy="28" r="2" fill="#b3261e"/><path d="M33 45q7 6 14 0" stroke="#7a2a22" fill="none" stroke-width="2"/><path d="M12 80q4-22 28-22t28 22z" fill="#0b6e62"/><circle cx="21" cy="45" r="3" fill="#f2b134"/><circle cx="59" cy="45" r="3" fill="#f2b134"/></svg><div><b>Anjali, your coach</b><div id="msg" aria-live="polite"></div></div></div>
+<div id="app"></div><footer style="text-align:center;padding:20px 0;border-top:1px solid var(--line);margin-top:24px">Web designer: <b>Anoopraj</b></footer></main><script>
+const T=['Electricity basics','Electrostatics and magnetism','AC fundamentals','Measurements','Safety, batteries, solar','Wiring accessories','DC machines','AC machines','Digital electronics','Power electronics'];
+const S=[["Units, Ohm’s law", "Power and energy", "Series and parallel", "Kirchhoff"], ["Magnetics", "Electrostatics", "Capacitors", "Induction"], ["RMS, reactance", "Waveform terms", "R, L, C on AC", "Three phase"], ["Instrument types", "Extending range", "Power and energy", "Resistance and testing"], ["Installation safety", "Shock and first aid", "Batteries", "Cells and solar"], ["Wiring and wires", "Fuses and switches", "Protection, lighting, earthing", "Switches and earth electrodes"], ["Basics", "Generators", "Motors", "Starting and testing"], ["Transformers", "Induction motors", "Synchronous machines", "FHP motors"], ["Gates basics", "Numbers and gates", "Adders and counters", "Converters, soldering"], ["Diodes", "Transistors", "Thyristors, inverters", "UJT, FET, UPS"]];
+/* question|answer|wrong|wrong|wrong|step>step ; 5 per subtopic */
+const B=[`Unit of conductance|siemens|ohm|henry|weber|G = 1/R>unit is siemens
+10 V across 5 Ω gives current|2 A|50 A|0.5 A|15 A|I = V/R>10/5>2 A
+6 Ω and 3 Ω in parallel equal|2 Ω|9 Ω|18 Ω|3 Ω|R = 6×3/(6+3)>18/9>2 Ω
+KCL is based on conservation of|charge|energy|momentum|flux|Current in = current out>charge is conserved
+100 W, 200 V lamp resistance|400 Ω|2 Ω|200 Ω|100 Ω|R = V²/P>40000/100>400 Ω
+Unit of electrical energy used by the board|kilowatt-hour|kilowatt|volt-ampere|coulomb|Energy = power × time>kW × h
+One volt equals|1 joule per coulomb|1 coulomb per second|1 watt per second|1 ohm per ampere|V = W/Q>J/C
+One ampere equals|1 coulomb per second|1 joule per second|1 volt per watt|1 coulomb per volt|I = Q/t>C/s
+Power of a 230 V load drawing 5 A (unity pf)|1150 W|46 W|235 W|2300 W|P = VI>230×5>1150 W
+A 1000 W heater runs 3 h; energy used|3 kWh|3000 kWh|0.3 kWh|333 kWh|E = Pt>1 kW × 3 h>3 kWh
+Three 30 Ω resistors in series|90 Ω|10 Ω|30 Ω|60 Ω|R = R1+R2+R3>90 Ω
+Three 30 Ω resistors in parallel|10 Ω|90 Ω|30 Ω|15 Ω|R = R/n>30/3>10 Ω
+In a series circuit the same quantity is|current|voltage|power|resistance|Single path>same I
+Resistance of a wire doubles when its|length doubles|area doubles|length halves|diameter doubles|R = ρL/A>R ∝ L
+4 Ω and 6 Ω in series on 20 V, current|2 A|5 A|8.33 A|0.5 A|R = 10 Ω>20/10>2 A
+KVL: algebraic sum around a closed loop is zero for|voltages|currents|powers only|resistances|ΣV = 0>energy conserved
+KCL applies at a|node|loop only|battery only|mesh only|Junction>ΣI = 0
+5 A and 3 A enter a node, 2 A leaves by one branch; the other carries out|6 A|10 A|4 A|8 A|In = out>8 = 2 + I>6 A
+12 V source feeds series drops of 5 V and V; V is|7 V|17 V|5 V|12 V|12 = 5 + V>7 V
+KVL is based on conservation of|energy|charge|mass|momentum|Work round a loop is zero`,`Unit of magnetic flux|weber|tesla|henry|ampere-turn|Flux Φ>weber (tesla = Wb/m²)
+Magnetic equivalent of resistance|reluctance|permeance|permeability|flux|MMF = flux × reluctance
+Fleming's left hand rule applies to|motors|generators|transformers|batteries|Current + field>force>motor
+Lenz's law follows conservation of|energy|charge|mass|momentum|Induced effect opposes cause>energy conserved
+Energy stored in inductor|½LI²|LI²|½CV²|LI|∫Li di>½LI²
+Coulomb force varies with distance r as|1/r²|1/r|r|r²|F = q1q2/4πεr²
+Unit of permittivity|F/m|H/m|C/m|V/m|ε = D/E>F/m
+Unit of electric flux density|C/m²|V/m|Wb/m²|F/m|D = ψ/A
+Potential gradient is measured in|V/m|V|C/m|J|E = dV/dx>V/m
+Lightning is mainly a discharge of|static electricity|alternating current|eddy current|back EMF|Cloud charges build>air breaks down
+Two 10 µF capacitors in series|5 µF|20 µF|10 µF|100 µF|1/C = 1/10+1/10>5 µF
+Two 10 µF capacitors in parallel|20 µF|5 µF|10 µF|1 µF|C = C1+C2>20 µF
+Energy stored in a capacitor|½CV²|CV|½LI²|CV²/4|∫V dq>½CV²
+10 µF charged to 100 V stores|0.05 J|0.5 J|1 J|0.001 J|½×10⁻⁵×10⁴>0.05 J
+Dielectric strength is the|maximum field without breakdown|charge stored per volt|resistance per metre|flux per unit area|Unit kV/mm>limit of insulation
+Faraday: induced EMF is proportional to|rate of change of flux linkage|flux only|resistance|steady current|e = N dΦ/dt
+Unit of self inductance|henry|farad|weber|tesla|e = L di/dt>H
+Mutual inductance with coupling k|k√(L1L2)|L1 + L2|kL1L2|L1/L2|M = k√(L1L2)
+Fleming's right hand rule applies to|generators|motors|heaters|capacitors|Motion + field>induced current
+Permeability of free space in H/m|4π×10⁻⁷|8.85×10⁻¹²|9×10⁹|1.6×10⁻¹⁹|μ0 = 4π×10⁻⁷`,`RMS of a sine wave with peak Vm|Vm/√2|Vm/2|2Vm/π|√2 Vm|Square>average>root>Vm/√2
+Form factor of a sine wave|1.11|1.41|0.707|1.57|RMS/average>0.707/0.637>1.11
+At series resonance impedance is|minimum|maximum|zero always|infinite|XL = XC>Z = R
+Power factor of a pure inductor|0|1|0.5|0.8|Current lags 90°>cos 90° = 0
+R = 3 Ω, XL = 4 Ω in series, Z is|5 Ω|7 Ω|1 Ω|12 Ω|√(3² + 4²)>√25>5 Ω
+Supply frequency in India|50 Hz|60 Hz|100 Hz|25 Hz|Grid standard>50 cycles/s
+Time period at 50 Hz|20 ms|50 ms|2 ms|10 ms|T = 1/f>1/50>20 ms
+Peak value of 230 V RMS|325 V|230 V|163 V|460 V|Vm = √2 V>1.414×230>325 V
+Average value of sine over half cycle|0.637 Vm|0.707 Vm|0.5 Vm|Vm|2Vm/π
+Peak factor of a sine wave|1.414|1.11|0.637|1.73|Peak/RMS>√2
+In pure resistance, current and voltage are|in phase|90° apart|180° apart|45° apart|No energy storage>φ = 0
+In a pure capacitor current|leads by 90°|lags by 90°|is in phase|leads by 180°|i = C dv/dt>leads
+Inductive reactance is|2πfL|1/2πfL|2πfC|L/f|XL = ωL
+Capacitive reactance when frequency doubles|halves|doubles|is unchanged|becomes four times|XC = 1/2πfC>∝ 1/f
+AC voltage is generated by the principle of|electromagnetic induction|electrostatics|thermal emission|chemical action|Coil rotates in field>e = Em sin ωt
+In star connection, line voltage equals|√3 × phase voltage|phase voltage|phase voltage / √3|3 × phase voltage|Phasor difference>√3 Vph
+In star connection, line current equals|phase current|√3 × phase current|3 × phase current|zero|Series path>IL = Iph
+In delta connection, line current equals|√3 × phase current|phase current|phase current / √3|2 × phase current|Phasor difference at node>√3 Iph
+Phase difference in a three phase system|120°|90°|180°|60°|360/3>120°
+Three phase power is|√3 VL IL cos φ|VL IL cos φ|3 VL IL cos φ|VL IL / √3|3 Vph Iph cosφ>√3 VL IL cosφ`,`PMMC instrument measures|DC only|AC only|both AC and DC|frequency|Torque ∝ I>AC averages to zero
+PMMC scale is|uniform|cramped at start|logarithmic|square law|θ ∝ I>equal divisions
+Moving iron instrument reads AC as|RMS|average|peak|zero|Torque ∝ I²>RMS
+Damping in PMMC is by|eddy currents|air|fluid|springs|Aluminium former moves>eddy braking
+Controlling torque is usually from|springs|damping vane|magnet poles|pointer|Spring torque ∝ θ>pointer settles
+Ammeter range is extended with|low shunt resistance|series high resistance|parallel capacitor|series inductor|Bypass extra current>Rsh = Rm/(m−1)
+Voltmeter range is extended with|series multiplier|low shunt|parallel diode|CT|Drop extra voltage>Rs = Rm(m−1)
+CT secondary must never be|open|shorted|earthed|connected to ammeter|Open>core saturates>high voltage
+Ideal ammeter resistance|zero|infinite|1 kΩ|equal to load|Series device>no voltage drop
+Ideal voltmeter resistance|infinite|zero|1 Ω|equal to load|Parallel device>draws no current
+Energy meter is of type|integrating|indicating|recording only|null type|Adds power over time>kWh
+1 kWh equals|3.6 MJ|3600 J|1 MJ|36 MJ|1000 W × 3600 s>3.6×10⁶ J
+Two wattmeter method, equal readings means pf|1|0|0.5|0.866|tanφ = √3(W1−W2)/(W1+W2)>0>pf 1
+Two wattmeter, one reads zero, pf is|0.5|1|0|0.8|φ = 60°>cos 60° = 0.5
+Wattmeter type commonly used|electrodynamometer|PMMC|moving iron|electrostatic|Current coil + pressure coil>VI cosφ
+Wheatstone bridge measures|medium resistance|very low resistance|capacitance|frequency|Balance P/Q = R/S
+Kelvin double bridge measures|low resistance|high resistance|inductance|power|Removes lead resistance error
+Schering bridge measures|capacitance|mutual inductance|low resistance|flux|AC bridge>C and loss angle
+Megger measures|insulation resistance|earth current|voltage|power|High DC voltage>MΩ reading
+CRO Lissajous circle means phase difference|90°|0°|180°|45°|Equal amplitude and f>circle>90°`,`Standard LT supply in India (3 phase)|415 V, 50 Hz|230 V, 60 Hz|440 V, 60 Hz|11 kV, 50 Hz|Phase 240 V>×√3>415 V
+Earth wire colour in India|green|red|black|blue|Protective conductor>green or green-yellow
+ELCB or RCCB protects against|earth leakage|overvoltage|low frequency|poor pf|Phase ≠ neutral current>trip
+Capacitors in distribution improve|power factor|frequency|resistance|fault level only|Supply reactive power>pf up>losses down
+Fire on live electrical equipment needs|CO₂ extinguisher|water|foam|wet cloth|Non conducting agent>CO₂
+First step for a person receiving electric shock|switch off the supply|pour water|pull by bare hand|give food|Break contact safely>then give aid
+CPR combines chest compressions with|rescue breaths|massage of legs|cold bath|giving water|Keep blood and oxygen moving
+CPR compression rate per minute for adults|100 to 120|40 to 60|160 to 200|20 to 30|Guideline rate>100–120/min
+Shock severity mainly depends on|current through body|wire colour|meter reading|lamp wattage|Current, path, duration
+Electrician's safety footwear should be|rubber soled|steel soled bare|wet leather|nailed|Insulation>no path to earth
+Electrolyte in lead acid battery|dilute sulphuric acid|potassium hydroxide|distilled water only|nitric acid|H₂SO₄ + water
+Nominal voltage of one lead acid cell|2 V|1.2 V|1.5 V|12 V|6 cells>12 V battery
+Battery capacity is rated in|ampere-hour|watt|volt per hour|ohm|Ah = current × time
+State of charge of lead acid cell is checked with a|hydrometer|megger|tachometer|anemometer|Specific gravity>about 1.25 when full
+Battery electrolyte is topped up with|distilled water|tap water|concentrated acid|salt water|Water evaporates>acid remains
+Cells needed for 48 V using 2 V cells|24|48|12|96|N = 48/2>24 in series
+Connecting cells in parallel increases|capacity (Ah)|voltage|internal resistance|cell EMF|Currents add>Ah adds
+Solar cell converts|light to electricity|heat to motion|sound to light|electricity to chemicals|Photovoltaic effect
+Common solar cell material|silicon|copper|mica|iron|Semiconductor p-n junction
+Open circuit voltage of a silicon solar cell about|0.6 V|2 V|12 V|1.5 V|Junction potential>≈0.6 V`,`Wiring system most used in modern homes|concealed conduit|cleat|wooden batten|temporary open|Protected and neat
+Cleat wiring is suited for|temporary work|hazardous areas|underwater|luxury homes|Cheap>quick to remove
+Multistrand wire is preferred because it is|flexible|higher resistance|cheaper insulation|non conducting|Many thin strands>bends easily
+Wire current rating depends mainly on|cross sectional area|colour|length of reel|brand|Larger area>less heating
+HRC fuse stands for|high rupturing capacity|high resistance circuit|heavy rated current|high return current|Breaks large fault current
+HRC cartridge fuse is filled with|quartz sand|water|air only|oil paint|Sand quenches arc
+Fuse wire should have|low melting point|very high melting point|zero resistance|high strength only|Overcurrent>heats>melts
+SPDT switch means|single pole double throw|single phase direct type|series parallel double tap|single pole direct trip|1 input>2 outputs
+ICTP switch is used in|three phase circuits|bell circuits|DC cells|telephone lines|Iron clad triple pole
+Limit switch is operated by|mechanical movement|light only|temperature only|sound|Moving part hits actuator
+MCB protects against|overload and short circuit|lightning only|low power factor|earth resistance|Thermal trip>magnetic trip
+RCCB sensitivity usual for personal protection|30 mA|30 A|3 A|300 A|Residual current>trip at 30 mA
+Unit of illuminance|lux|lumen|candela|steradian|lumen/m²>lux
+Purpose of earthing|safety against shock|save energy|raise voltage|improve light|Fault current>to earth
+Salt and charcoal in an earth pit|lower earth resistance|raise resistance|insulate the pipe|stop current|Retain moisture>conductivity up
+TPTT switch stands for|triple pole triple throw|two pole two throw|three phase time timer|triple pole toggle type|3 poles>3 positions each
+Toggle switch is operated by|a lever|heat|light|a float|Flip lever>contacts change
+Common earth electrodes for buildings are|pipe or plate|wooden rod|glass tube|rubber sheet|Buried metal>low resistance
+Plate earthing commonly uses a plate of|copper or GI|aluminium foil|lead glass|bakelite|Conducts well>buried deep
+Lumen is the unit of|luminous flux|illuminance|luminous intensity|power factor|Total light output>lumen`,`DC generator commutator converts|AC to DC|DC to AC|low to high V|AC frequency|Armature EMF is AC>commutator rectifies
+Lap winding has parallel paths equal to|number of poles|2|4 always|number of slots|Lap: A = P>wave: A = 2
+DC series motor should not start at|no load|full load|half load|heavy load|Flux is tiny at no load>speed runs away
+Back EMF of a DC motor is|V − IaRa|V + IaRa|IaRa|V × Ia|V = Eb + IaRa>Eb = V − IaRa
+Speed above rated in DC shunt motor|field control|armature resistance|supply reduction|adding load|N ∝ Eb/Φ>weaken Φ>N rises
+DC generator EMF equation is|PΦZN/60A|PΦN/60Z|ZNA/60PΦ|PZA/ΦN|E = PΦZN/60A
+Wave winding parallel paths|2|number of poles|4|number of slots|A = 2
+Lap winding is suited for|high current low voltage|high voltage low current|AC only|fractional power|More paths>more current
+Generator used as a booster|series generator|shunt generator|separately excited only|none of these|Rising characteristic
+Function of yoke|support and flux path|rectify current|collect current|reduce speed|Outer frame
+Brushes are usually made of|carbon|glass|aluminium|mica|Low wear>good commutation
+DC motor torque is proportional to|flux × armature current|flux / current|speed only|voltage²|T ∝ Φ Ia
+220 V motor, Ia 20 A, Ra 0.5 Ω, back EMF|210 V|230 V|200 V|220 V|Eb = V − IaRa>220 − 10>210 V
+Motor suited for traction|DC series|DC shunt|differential compound|separately excited|High starting torque
+Nearly constant speed DC motor|shunt|series|cumulative compound|universal|Flux constant
+Three point starter is used with|shunt and compound motors|series motors only|induction motors|transformers|Terminals L, F, A
+Starter limits|starting current|final speed|flux|supply voltage rating|Eb = 0 at start>add resistance
+Swinburne's test is a|no load test|full load test|short circuit test|temperature test|Constant flux machines
+Hopkinson's test needs|two identical machines|one series motor|a transformer|no supply|Back to back test
+MG set converts AC to DC using|motor driving a generator|static diodes|a capacitor|a relay|Mechanical coupling`,`Transformer does not change|frequency|voltage|current|impedance level|Same flux links both>same f
+Open-circuit test gives|core loss|copper loss|leakage reactance|temperature rise|Rated V, no load>current tiny>core loss
+Short-circuit test gives|copper loss|core loss|hysteresis only|turns ratio only|Low V, rated I>flux tiny>copper loss
+Maximum efficiency occurs when|copper loss = iron loss|copper loss = 0|iron loss = 0|load is zero|dη/dI = 0>Pcu = Pi
+Core is laminated to reduce|eddy current loss|hysteresis loss|copper loss|leakage flux|Thin sheets>long eddy paths broken
+Slip of induction motor at standstill|1|0|0.5|infinity|s = (Ns−N)/Ns>N = 0>s = 1
+Synchronous speed, 4 pole, 50 Hz|1500 rpm|3000 rpm|1000 rpm|750 rpm|Ns = 120f/P>6000/4>1500
+Rotor frequency at 4% slip, 50 Hz|2 Hz|50 Hz|4 Hz|48 Hz|fr = s f>0.04×50>2 Hz
+Star-delta starter reduces starting current to|one third|one half|1/√3|one fourth|Phase V = VL/√3>line current 1/3
+Single phase induction motor is|not self starting|always self starting|synchronous|a DC motor|Pulsating field>two opposite torques cancel
+Synchronous motor V-curve plots armature current against|field current|speed|voltage|frequency|Vary If>Ia dips at unity pf
+Over-excited synchronous motor draws|leading current|lagging current|zero current|DC|Excess excitation>leading pf>condenser
+Salient pole rotors suit|low speed hydro|high speed turbo|steam only|gas only|Many poles>low speed>water turbine
+Alternator regulation can be negative for|leading pf load|lagging pf load|unity pf always|no load|Armature reaction aids flux>V rises on load
+Damper windings reduce|hunting|core loss|voltage|frequency|Speed oscillation>induced damper current>damped
+Split phase motor has|main and starting windings|only one winding|a commutator|a DC field|Phase split>starting torque
+Universal motor runs on|AC and DC|AC only|DC only|three phase only|Series motor design
+Motor used in mixer grinders|universal|synchronous|stepper|servo|High speed
+Stepper motor rotates in|fixed angular steps|random speed|one full turn only|linear strokes|One pulse>one step
+Servomotor is used for|position control|bulk power|heating|lighting|Feedback loop`,`Universal gate|NAND|AND|OR|XOR|NAND can make NOT, AND, OR
+Binary of decimal 13|1101|1011|1110|1001|8 + 4 + 0 + 1>1101
+A + AB equals|A|B|AB|A + B|A(1 + B)>A
+Flip-flop stores|1 bit|2 bits|4 bits|1 byte|Two stable states>one bit
+XOR output is 1 when inputs|differ|are both 1|are both 0|are equal|A⊕B = A'B + AB'
+Hexadecimal for decimal 15|F|E|15F|A|0–9 then A–F
+Binary 1010 in decimal|10|5|12|8|8 + 2>10
+Octal base is|8|2|10|16|Digits 0–7
+Output of NOR is 1 when|all inputs are 0|any input is 1|all inputs are 1|inputs differ|OR then NOT
+De Morgan: complement of (A·B)|A' + B'|A'·B'|A + B|A·B|Break bar>change sign
+Half adder sum is|A XOR B|A AND B|A OR B|A NOR B|Sum = A⊕B>carry = AB
+Full adder has inputs|3|2|4|1|A, B, carry in
+Full adder can be built from|two half adders and an OR|one half adder|two AND gates|three NOT gates|HA + HA + OR
+Flip-flop free of invalid state|JK|SR|SR latch with NOR|none of these|J=K=1>toggles
+4 bit ripple counter has states|16|4|8|32|2⁴>16
+4 bit SISO register needs clocks to load|4|1|2|8|One bit per clock
+ADC converts|analog to digital|digital to analog|AC to DC|DC to AC|Sample>quantise>encode
+DAC output is|analog|binary only|always zero|a clock|R-2R ladder
+Solder commonly contains|tin and lead|copper and zinc|iron and nickel|silver and iron|Low melting alloy
+Flux in soldering is used to|remove oxide|add resistance|cool the joint|insulate|Clean surface>good wetting`,`Forward drop of silicon diode about|0.7 V|0.3 V|1.5 V|0 V|Barrier potential>Si 0.7, Ge 0.3
+Zener diode is used for|voltage regulation|amplification|oscillation only|light emission|Reverse breakdown>constant V
+Ripple factor of full wave rectifier|0.48|1.21|0.812|1.11|√(1.11² − 1)>0.48
+PIV in bridge rectifier|Vm|2Vm|Vm/2|3Vm|Two diodes share path>each sees Vm
+LED works on|electroluminescence|photoconduction|Hall effect|thermionic emission|Electron-hole recombination>photon
+Relation between α and β|β = α/(1−α)|β = α/(1+α)|β = 1−α|β = α²|IE = IC + IB>β = α/(1−α)
+Highest input impedance|MOSFET|BJT|diode|SCR|Insulated gate>almost no gate current
+Common collector is also called|emitter follower|cascode|current mirror|grounded base|Output follows input>gain ≈ 1
+Transistor as a switch uses|cutoff and saturation|active only|breakdown|active and breakdown|OFF = cutoff>ON = saturation
+CE amplifier phase shift|180°|0°|90°|360°|Base up>IC up>collector V down
+Ideal op-amp input impedance|infinite|zero|100 Ω|1 kΩ|No input current
+Inverting amplifier gain|−Rf/R1|1 + Rf/R1|R1/Rf|−R1 Rf|Virtual ground>Vo = −(Rf/R1)Vi
+SCR has how many junctions|3|2|1|4|p-n-p-n>3 junctions
+TRIAC conducts in|both directions|one direction|reverse only|neither|Two SCRs antiparallel>AC control
+Inverter converts|DC to AC|AC to DC|AC to AC|DC to DC|Switching devices>AC output
+UJT relaxation oscillator output across capacitor|sawtooth|sine|square|DC only|Charge slowly>discharge fast
+FET is a|voltage controlled device|current controlled device|passive device|two terminal device|Gate voltage controls channel
+IGBT combines|MOSFET gate and BJT output|two diodes|SCR and DIAC|JFET and UJT|Easy drive>low drop
+UPS provides|backup without break|voltage step down only|frequency doubling|earthing|Battery + inverter
+Filter capacitor in a rectifier|reduces ripple|increases ripple|blocks DC output|changes frequency of mains|Charges at peak>discharges slowly`];
+const d=b=>`<svg class="d" viewBox="0 0 300 100">${b}</svg>`,t=(x,y,s)=>`<text x="${x}" y="${y}">${s}</text>`;
+const D=[d('<path d="M40 20H120l8-10 16 20 16-20 16 20 8-10H250V80H40V62M40 38V20M25 38h30M32 62h16"/>'+t(62,55,'V drives I = V/R')+t(160,48,'R')),
+d('<path d="M20 45h100M120 15v60M150 15v60M150 45h100"/>'+t(20,95,'Capacitor: charge on two plates')),
+d('<path d="M10 45h280M20 45q30-60 60 0t60 0t60 0t60 0"/>'+t(20,95,'Sine wave: peak, RMS, period')),
+d('<path d="M50 85a100 70 0 01200 0M150 85L190 30"/><circle cx="150" cy="85" r="5"/>'+t(42,98,'0')+t(245,98,'Max')+t(110,60,'Deflection')),
+d('<path d="M60 30h120v40H60zM180 40h10v20h-10M90 20v10M150 20v10"/>'+t(20,95,'Cells: series adds V, parallel adds Ah')),
+d('<path d="M150 5v45M110 50h80M125 62h50M140 74h20"/>'+t(20,95,'Earthing: fault current to ground')),
+d('<circle cx="150" cy="45" r="30"/><path d="M110 35h15v20h-15zM175 35h15v20h-15z"/>'+t(20,95,'Armature, commutator and brushes')),
+d('<path d="M100 10h100v80h-100zM120 30h60v40h-60zM40 25h60q20 8 0 16q20 8 0 16q20 8 0 16H40M260 25h-60q-20 8 0 16q-20 8 0 16q-20 8 0 16h60"/>'+t(30,95,'Primary')+t(225,95,'Secondary')+t(130,55,'Flux Φ')),
+d('<path d="M60 20h50q50 25 0 50H60zM20 32h40M20 58h40M148 45h60"/>'+t(20,95,'AND gate: output needs both inputs')),
+d('<path d="M20 50h90M110 25v50l45-25zM155 25v50M155 50h40q10-35 20 0h20q10-35 20 0h25"/>'+t(105,95,'Diode: one-way')+t(200,95,'Signal'))];
+let voice=false,Q=[],A=[],n=0,clock,left,H=[];
+let user='';const hkey=()=>'psc2:'+user.toLowerCase();
+const $=i=>document.getElementById(i),app=()=>$('app');
+function say(m){if(user)m=user+', '+m;$('msg').lang='ml';$('msg').textContent=m;speak(m)}
+function speak(m){if(!voice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m),all=speechSynthesis.getVoices(),v=all.find(v=>/^ml/i.test(v.lang));u.lang='ml-IN';if(v)u.voice=v;else if(all.length){$('msg').textContent=m+' (ഈ ഉപകരണത്തിൽ മലയാളം ശബ്ദം കണ്ടെത്തിയില്ല.)';return}u.pitch=1.1;u.rate=.95;speechSynthesis.speak(u)}
+const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pool=k=>B[k].trim().split('\n').map((l,i)=>{const p=l.split('|');return{k,s:i/5|0,q:p[0],a:p[1],o:mix(p.slice(1,5)),x:p[5]}});
+function home(){clearInterval(clock);say('ഒരു ടെസ്റ്റ് തിരഞ്ഞെടുക്കൂ. ഇന്നത്തെ ശ്രദ്ധയോടെയുള്ള പഠനം നിങ്ങളെ മുന്നിലെത്തിക്കും.');app().innerHTML='<div class="c">Marking: +1 correct, −⅓ wrong, 0 skipped.'+T.map((x,i)=>`<button class="w" onclick="start(${i})">${x}: 20 questions, 18 min</button>`).join('')+'<button class="w p" onclick="start(-1)">All 10 modules: 100 questions, 90 min</button></div>'}
+function start(k){Q=mix(k<0?T.flatMap((_,i)=>mix(pool(i)).slice(0,10)):pool(k));A=[];n=0;left=k<0?5400:1080;clearInterval(clock);const end=Date.now()+left*1000;clock=setInterval(()=>{left=Math.max(0,Math.round((end-Date.now())/1000));if($('tm'))$('tm').textContent=time();if(!left)finish()},1000);say('എല്ലാ ആശംസകളും! ഓരോ ചോദ്യവും ശ്രദ്ധിച്ച് വായിക്കൂ. ഊഹം മാത്രമാണെങ്കിൽ ഒഴിവാക്കൂ.');show()}
+const time=()=>(left/60|0)+':'+String(left%60).padStart(2,'0');
+function show(){const q=Q[n];app().innerHTML=`<div class="c"><div class="row">Question ${n+1} of ${Q.length}<b id="tm">${time()}</b></div><p>${q.q}?</p>${q.o.map((o,i)=>`<button class="w ${A[n]===o?'sel':''}" onclick="pick(${i})">${o}</button>`).join('')}<div class="row"><button onclick="go(-1)">Previous</button><button onclick="go(1)">Next</button><button onclick="A[n]=undefined;show()">Clear answer</button><b><button class="p" id="sub" onclick="ask(this)">Submit test</button></b></div></div><div class="row">${Q.map((_,i)=>`<button class="${A[i]?'sel':''}" style="min-width:42px;padding:3px;${i==n?'outline:3px solid var(--gold)':''}" onclick="n=${i};show()">${i+1}</button>`).join('')}</div>`}
+function go(s){n=Math.min(Q.length-1,Math.max(0,n+s));show()}
+function pick(i){A[n]=Q[n].o[i];const c=A.filter(Boolean).length;if(c%10==0)say(c+' ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകി. വളരെ നന്നായി പോകുന്നു, ഇതേ വേഗത തുടരൂ.');show()}
+function ask(b){if(b.dataset.y)finish();else{b.dataset.y=1;b.textContent=`Confirm (${Q.length-A.filter(Boolean).length} unanswered)`}}
+const score=(c,w)=>(c-w/3).toFixed(2);
+function finish(){clearInterval(clock);let c=0,w=0,st={};Q.forEach((q,i)=>{const key=q.k+'-'+q.s,r=st[key]||=[0,0];r[1]++;if(A[i]===q.a){c++;r[0]++}else if(A[i])w++});
+const pc=Math.max(0,score(c,w))/Q.length*100;H.push({date:new Date().toLocaleDateString('en-IN'),m:score(c,w),of:Q.length,st});try{localStorage.setItem(hkey(),JSON.stringify(H))}catch(e){}
+say(pc>=70?'ഗംഭീരം! എനിക്ക് നിങ്ങളെക്കുറിച്ച് അഭിമാനമുണ്ട്. തെറ്റിയ കുറച്ചു ഭാഗങ്ങൾ കൂടി പഠിക്കൂ.':pc>=40?'നല്ല ശ്രമം! അടിത്തറ ഉണ്ട്. തെറ്റിയ ഉത്തരങ്ങൾ ആവർത്തിച്ചു പഠിച്ചാൽ മാർക്ക് ഉയരും.':'ടെസ്റ്റ് പൂർത്തിയാക്കിയതിന് അഭിനന്ദനങ്ങൾ. ഓരോ തെറ്റും അടുത്ത തവണ നേടാവുന്ന മാർക്കാണ്. ഇന്ന് ഒരു ദുർബല ഭാഗം പഠിക്കൂ.');
+app().innerHTML=`<div class="c"><h2>${score(c,w)} / ${Q.length} marks</h2>${c} correct, ${w} wrong, ${Q.length-c-w} skipped<br><button class="p" onclick="dash()">See weak points</button></div>`+Q.map((q,i)=>`<div class="c"><b>${i+1}. ${q.q}?</b>${q.o.map(o=>`<div class="${o===q.a?'ok':o===A[i]?'no':''}">${o===q.a?'✓':o===A[i]?'✗':'○'} ${o}${o===A[i]?' (your answer)':''}</div>`).join('')}<p>Why, step by step (${S[q.k][q.s]}):</p><div class="flow">${q.x.split('>').map(x=>`<span>${x}</span>`).join('➜')}➜<span class="ok"><b>${q.a}</b></span></div><details><summary>Topic picture</summary>${D[q.k]}</details></div>`).join('');scrollTo(0,0)}
+function bar(name,c,n){const p=Math.round(c/n*100),col=p<60?'var(--no)':p<80?'var(--gold)':'var(--ok)';return`<div>${name}: ${c}/${n} (${p}%)<div class="bar"><i style="width:${p}%;background:${col}"></i></div></div>`}
+function login(){clearInterval(clock);user='';$('nav').style.display='none';say('നമസ്കാരം! ഞാൻ അഞ്ജലി. നിങ്ങളുടെ പേര് പറയൂ, നമുക്ക് പഠനം തുടങ്ങാം.');
+app().innerHTML='<div class="hero"><h2>Your Kerala PSC journey starts here</h2>10 modules, 200 questions, and a coach who cheers you on.</div><div class="c"><label for="nm"><b>Your name</b></label><input id="nm" maxlength="30" autocomplete="name" placeholder="For example, Anu" onkeydown="if(event.key===\'Enter\')enter()"><button class="p" onclick="enter()">Start preparing</button><div id="err" class="no" role="alert"></div></div>'}
+function enter(){const v=$('nm').value.trim();if(!v){$('err').textContent='Enter your name to continue.';return}user=v;H=[];try{H=JSON.parse(localStorage.getItem(hkey()))||[];localStorage.setItem('pscUser',v)}catch(e){}$('nav').style.display='';home()}
+const col=p=>p<60?'var(--no)':p<80?'var(--gold)':'var(--ok)';
+const ring=p=>`<svg class="chart" style="max-width:150px;margin:auto" viewBox="0 0 120 120" role="img" aria-label="Accuracy ${p}%"><circle cx="60" cy="60" r="50" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="60" cy="60" r="50" fill="none" stroke="${col(p)}" stroke-width="12" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 60 60)"/><text x="60" y="68" text-anchor="middle" style="font-size:24px;font-weight:700">${p}%</text></svg>`;
+function trend(){const r=H.slice(-8).map(h=>Math.max(0,Math.round(h.m/h.of*100)));return`<svg class="chart" viewBox="0 0 320 130" role="img" aria-label="Recent scores: ${r.join(', ')} percent"><path d="M20 110H310M20 60H310M20 10H310" stroke="var(--line)"/>${r.length>1?`<polyline fill="none" stroke="var(--acc)" stroke-width="3" points="${r.map((p,i)=>35+i*37+','+(110-p)).join(' ')}"/>`:''}${r.map((p,i)=>`<circle cx="${35+i*37}" cy="${110-p}" r="5" fill="${col(p)}"/><text x="${35+i*37}" y="126" text-anchor="middle">${p}%</text>`).join('')}</svg>`}
+function dash(){clearInterval(clock);const s={},m=T.map(()=>[0,0]);H.forEach(h=>{for(const k in h.st){const r=s[k]||=[0,0],i=k.split('-')[0];r[0]+=h.st[k][0];r[1]+=h.st[k][1];m[i][0]+=h.st[k][0];m[i][1]+=h.st[k][1]}});
+const pct=r=>Math.round(r[0]/r[1]*100),all=m.reduce((a,r)=>[a[0]+r[0],a[1]+r[1]],[0,0]),best=H.length?Math.max(0,...H.map(h=>Math.round(h.m/h.of*100))):0;
+const weak=Object.keys(s).filter(k=>pct(s[k])<60).sort((a,b)=>pct(s[a])-pct(s[b])),name=k=>{const[a,b]=k.split('-');return T[a]+', '+S[a][b]};
+const tile=(v,l)=>`<div class="c"><span class="big">${v}</span>${l}</div>`;
+app().innerHTML=`<div class="hero"><h2 id="who"></h2>${H.length?'Here is how your preparation looks.':'Take your first test to fill this dashboard.'}</div>
+<div class="g">${tile(H.length,'Tests taken')+tile(all[0],'Correct answers')+tile(best+'%','Best score')+tile(m.filter(r=>r[1]).length+'/10','Modules tried')}</div>
+${H.length?`<div class="g" style="margin-top:12px"><div class="c"><b>Overall accuracy</b>${ring(pct(all))}</div><div class="c"><b>Recent scores</b>${trend()}</div></div>`:''}
+<h2>Modules</h2><div class="g">${T.map((x,i)=>{const r=m[i],p=r[1]?pct(r):0;return`<div class="c" style="border-top:5px solid ${r[1]?col(p):'var(--line)'}"><b>${x}</b><div>${r[1]?`${r[0]}/${r[1]} correct (${p}%)`:'Not attempted'}</div><div class="bar"><i style="width:${p}%;background:${col(p)}"></i></div>${r[1]?'<details><summary>Subtopics</summary>'+S[i].map((n,j)=>s[i+'-'+j]?bar(n,...s[i+'-'+j]):'').join('')+'</details>':''}<p><button onclick="start(${i})">Take test</button></p></div>`}).join('')}</div>
+<div class="c"><h2>Weak points (below 60%)</h2>${weak.map(k=>bar(name(k),...s[k])+`<button onclick="start(${parseInt(k)})">Practise ${T[parseInt(k)]}</button>`).join('')||(H.length?'None so far.':'Your weak points will show here after a test.')}</div>
+${H.length?`<button onclick="if(this.dataset.y){H=[];try{localStorage.removeItem(hkey())}catch(e){}dash()}else{this.dataset.y=1;this.textContent='Confirm reset'}">Reset my history</button>`:''}`;
+$('who').textContent=user+'’s dashboard';
+say(weak.length?`ആദ്യം ${name(weak[0])} എന്ന ഭാഗം ശക്തമാക്കാം. നിങ്ങൾക്ക് കഴിയും!`:H.length?'മികച്ച പ്രകടനം! ഇനി 100 ചോദ്യങ്ങളുടെ ടെസ്റ്റ് എഴുതി നോക്കൂ.':'ആദ്യ ടെസ്റ്റ് തുടങ്ങുന്നതാണ് ഏറ്റവും പ്രയാസം. നമുക്ക് തുടങ്ങാം!')}
+login();try{const u=localStorage.getItem('pscUser');if(u)$('nm').value=u}catch(e){}
+</script></body></html>
